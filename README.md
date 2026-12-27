@@ -1,59 +1,32 @@
-# Enhanced Mob Variants
+# MultiLoader Template
 
-Adds unique visual variants to vanilla mobs to improve world diversity.
+This project provides a Gradle project template that can compile Minecraft mods for multiple modloaders using a common project for the sources. This project does not require any third party libraries or dependencies. If you have any questions or want to discuss the project, please join our [Discord](https://discord.myceliummod.network).
 
-This is a visual-only mod. Mobs keep vanilla AI, drops, breeding, health, and spawning rules. No extra mods are required.
+## Getting Started
 
-**Author:** Astryxion  
-**Credits:** Astryxion, nyuppo  
-**License:** [GNU General Public License v3.0](LICENSE)
+### IntelliJ IDEA
+This guide will show how to import the MultiLoader Template into IntelliJ IDEA. The setup process is roughly equivalent to setting up the modloaders independently and should be very familiar to anyone who has worked with their MDKs.
 
-Textures are based on [More Mob Variants](https://www.curseforge.com/minecraft/mc-mods/more-mob-variants) by nyuppo. This project is a separate implementation with broader version and loader support.
+1. Clone or download this repository to your computer.
+2. Configure the project by setting the properties in the `gradle.properties` file. You will also need to change the `rootProject.name`  property in `settings.gradle`, this should match the folder name of your project, or else IDEA may complain.
+3. Open the template's root folder as a new project in IDEA. This is the folder that contains this README.md file and the gradlew executable.
+4. If your default JVM/JDK is not Java 25 you will encounter an error when opening the project. This error is fixed by going to `File > Settings > Build, Execution, Deployment > Build Tools > Gradle > Gradle JVM` and changing the value to a valid Java 25 JVM. You will also need to set the Project SDK to Java 25. This can be done by going to `File > Project Structure > Project SDK`. Once both have been set open the Gradle tab in IDEA and click the refresh button to reload the project.
+5. Open your Run/Debug Configurations. Under the `Application` category there should now be options to run NeoForge projects, and under the `Gradle` category there should now be options to run Fabric projects. Select one of the client options and try to run it.
+6. Assuming you were able to run the game in step 5 your workspace should now be set up.
 
-## Variants
+### Eclipse
+While it is possible to use this template in Eclipse it is not recommended. During the development of this template multiple critical bugs and quirks related to Eclipse were found at nearly every level of the required build tools. While we continue to work with these tools to report and resolve issues support for projects like these are not there yet. For now Eclipse is considered unsupported by this project. The development cycle for build tools is notoriously slow so there are no ETAs available.
 
-All builds include the same adult variants. Babies get those variants on every version. Minecraft 26.1 added new baby models, so the **26.1** and **26.2** builds also include converted baby texture sheets for chicken, cow, pig, sheep (including wool), cat, wolf, and zombie.
+## Development Guide
+When using this template the majority of your mod should be developed in the `common` project. The `common` project is compiled against the vanilla game and is used to hold code that is shared between the different loader-specific versions of your mod. The `common` project has no knowledge or access to ModLoader specific code, apis, or concepts. Code that requires something from a specific loader must be done through the project that is specific to that loader, such as the `fabric` or `neoforge` projects.
 
-| Mob | Textures |
-| --- | --- |
-| Chicken | amber, bronzed, duck, gold_crested, midnight, skewbald, stormy |
-| Cow | ashen, umbra, cookie, wooly, sunset, pinto, dairy, cream, albino |
-| Pig | pink_footed, mottled, sooty, spotted, piebald |
-| Sheep | fuzzy, inky, long_nosed, patched, rainbow, rocky |
-| Wolf | basenji, french_bulldog, german_shepherd, golden_retriever, husky, jupiter (wild / tame / angry) |
-| Cat | anita_hart, doug, gray_tabby, handsome, tortoiseshell |
-| Zombie | alex, ari, efe, kai, makena, noor, sunny, zuri |
-| Skeleton | dungeons, mossy, sandy, weathered |
-| Spider | black_widow, bone, brown, tarantula |
+Loader specific projects such as the `fabric` and `neoforge` project are used to load the `common` project into the game. These projects also define code that is specific to that loader. Loader specific projects can access all the code in the `common` project. It is important to remember that the `common` project can not access code from loader specific projects.
 
-On **1.7.10** and **1.12.2**, cat variants apply to ocelots. Custom sheep wool is drawn untinted. Husks, cave spiders, wither skeletons, and zombie pigmen / zombified piglins stay vanilla.
+## Removing Platforms and Loaders
+While this template has support for many modloaders, new loaders may appear in the future, and existing loaders may become less relevant.
 
-## Loaders and versions
+Removing loader specific projects is as easy as deleting the folder, and removing the `include('projectname')` line from the `settings.gradle` file.
+For example if you wanted to remove support for `forge` you would follow the following steps:
 
-Use the jar that matches your Minecraft version and loader.
-
-| Minecraft | Forge | Fabric | NeoForge |
-| --- | --- | --- | --- |
-| 1.7.10 | yes | | |
-| 1.12.2 | yes | | |
-| 1.16.5 | yes | | |
-| 1.20.1 | yes | yes | |
-| 1.21.1 | | yes | yes |
-| 1.21.11 | | yes | yes |
-| 26.1 | | yes (`26.1+`) | yes (`26.1+`) |
-| 26.2 | | yes (`26.2+`) | yes (`26.2+`) |
-
-The 26.1 and 26.2 builds declare a minimum version of `26.1+` / `26.2+` so they remain usable on later patches of that release as long as the game stays code-compatible.
-
-## Config
-
-Config is optional. By default every mob type is enabled.
-
-- **Spawn mode** (server / singleplayer): `RANDOM` lets each mob roll any texture. `UNIFORM` makes a spawn group share one texture, and babies inherit it.
-- **Client toggles:** turn custom textures off per mob without clearing saved variant data.
-
-Forge and NeoForge expose this in the in-game config screen. Fabric uses `config/emv-client.toml` and `config/emv-common.toml`, which reload while the game is running.
-
-## Modpacks
-
-You may include this mod in public or private modpacks. It works in existing worlds.
+1. Delete the subproject folder. For example, delete `MultiLoader-Template/forge`.
+2. Remove the project from `settings.gradle`. For example, remove `include('forge')`. 

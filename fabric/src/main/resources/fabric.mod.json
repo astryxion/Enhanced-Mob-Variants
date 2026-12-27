@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${description}",
+  "authors": [
+    "Astryxion"
+  ],
+  "contributors": [
+    "nyuppo"
+  ],
+  "contact": {
+    "homepage": "https://github.com/astryxion/Mob-Variants",
+    "sources": "https://github.com/astryxion/Mob-Variants"
+  },
+  "license": "${license}",
+  "icon": "assets/emv/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.astryxion.emv.EnhancedMobVariantsFabric"
+    ],
+    "client": [
+      "com.astryxion.emv.client.FabricClientHandler"
+    ]
+  },
+  "mixins": [
+    "emv.mixins.json",
+    "emv.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": ">=26.4",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  }
+}
